@@ -19,6 +19,18 @@
             width: 100%;
             -webkit-tap-highlight-color: transparent;
         }
+                body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: #E8E8E8;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
 
         .btn-historico:focus,
         .btn-historico:active,
@@ -162,7 +174,7 @@
         </a>
         <div class="title-container">
             <h1 class="page-title">HABILITAÇÃO</h1>
-            <span class="page-subtitle">Atualizado em 26/07/2026 - 18:26:28</span>
+            <span class="page-subtitle" id="dataAtualizacao"></span>
         </div>
     </header>
 
@@ -224,8 +236,8 @@
                 <h2 class="historico-card-title">Histórico de emissões da CNH</h2>
                 <div class="historico-item">
                     <div class="historico-item-info">
-                        <span class="historico-data">Emitida em 26/07/2026</span>
-                        <span class="historico-numero">Número de formulário CNH: 1878050233</span>
+                        <span class="historico-data">Emitida em 04/05/2026</span>
+                        <span class="historico-numero">Número de formulário CNH: 0157643855</span>
                     </div>
                     <i class="fa-solid fa-chevron-right historico-arrow"></i>
                 </div>
@@ -240,6 +252,24 @@
     </div>
 
     <script>
+          /* --- DATA E HORA ATUAL --- */
+     function atualizarDataHora() {
+      const agora = new Date();
+
+     const dia = String(agora.getDate()).padStart(2, '0');
+     const mes = String(agora.getMonth() + 1).padStart(2, '0');
+     const ano = agora.getFullYear();
+
+     const hora = String(agora.getHours()).padStart(2, '0');
+     const minuto = String(agora.getMinutes()).padStart(2, '0');
+     const segundo = String(agora.getSeconds()).padStart(2, '0');
+
+     document.getElementById("dataAtualizacao").textContent =
+         `Atualizado em ${dia}/${mes}/${ano} - ${hora}:${minuto}:${segundo}`;
+}
+
+atualizarDataHora();
+setInterval(atualizarDataHora, 600000);
         /* --- CONTROLE DO HISTÓRICO DE EMISSÕES --- */
         function openHistorico() {
             document.getElementById('historicoScreen').classList.add('active');
@@ -253,7 +283,7 @@
 
         /* --- ABRIR LINK DO QR CODE --- */
         function copiarQrCode() {
-            const url = "https://infocnhbr.github.io/digital-carteira-cnh/thiago";
+            const url = "https://infocnhbr.github.io/digital-carteira-cnh/";
             window.open(url, '_blank');
         }
 
@@ -349,7 +379,9 @@
 
             slide.addEventListener('mouseup', () => { isDragging = false; });
             slide.addEventListener('mouseleave', () => { isDragging = false; });
+
         });
+
     </script>
 
 </body>
